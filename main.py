@@ -1,5 +1,5 @@
-import sys
 from collections.abc import Iterable
+import sys
 
 from errors import CommandError, EmptyQueueError, EmptyStackError
 from queue_system import PrintQueueManager
