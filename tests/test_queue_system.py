@@ -25,3 +25,18 @@ def test_submit_and_process(pqm: PrintQueueManager):
 def test_invalid_pages(pqm: PrintQueueManager):
     with pytest.raises(ValueError):
         pqm.submit_print("bad.pdf", 0)
+
+
+def test_pending_count_and_peek(pqm: PrintQueueManager):
+    assert pqm.pending_count == 0
+    assert pqm.queue.peek() is None
+
+    pqm.submit_print("report.pdf", 2)
+    assert pqm.pending_count == 1
+    assert pqm.queue.peek() is not None
+    assert pqm.queue.peek().filename == "report.pdf"
+
+
+def test_empty_filename_is_rejected(pqm: PrintQueueManager):
+    with pytest.raises(ValueError, match="Filename"):
+        pqm.submit_print("   ", 1)
