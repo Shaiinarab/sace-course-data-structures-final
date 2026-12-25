@@ -1,12 +1,12 @@
 import pytest
-from datetime import datetime
+from datetime import datetime, timezone
 
 from queue_system import PrintQueueManager
 from errors import EmptyQueueError
 
 
 def test_submit_and_process(pqm: PrintQueueManager):
-    msg1 = pqm.submit_print("file1.pdf", 4, submitted_at=datetime(2025, 1, 1))
+    msg1 = pqm.submit_print("file1.pdf", 4, submitted_at=datetime(2025, 1, 1, tzinfo=timezone.utc))
     assert "Added file1.pdf" in msg1
 
     msg2 = pqm.submit_print("file2.pdf", 7)
