@@ -1,8 +1,8 @@
 import pytest
 
+from errors import CommandError
 from utils.parsing import (
     BackCommand,
-    CommandError,
     OpenCommand,
     PrintCommand,
     ProcessCommand,
