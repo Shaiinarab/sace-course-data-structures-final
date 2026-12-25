@@ -2,7 +2,7 @@ import pytest
 
 from utils.parsing import (
     BackCommand,
-    CommandParseError,
+    CommandError,
     OpenCommand,
     PrintCommand,
     ProcessCommand,
