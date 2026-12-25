@@ -54,5 +54,5 @@ def test_simple_commands_are_case_insensitive(line: str, expected: object) -> No
     ],
 )
 def test_invalid_commands_are_rejected(line: str) -> None:
-    with pytest.raises(CommandParseError):
+    with pytest.raises(CommandError):
         parse_command(line)
