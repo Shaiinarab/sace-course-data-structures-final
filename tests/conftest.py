@@ -1,13 +1,14 @@
 import pytest
+
 from queue_system import PrintQueueManager
 from stack_system import BrowserBackSimulator
 
 
 @pytest.fixture
-def pqm():
+def pqm() -> PrintQueueManager:
     return PrintQueueManager()
 
 
 @pytest.fixture
-def browser():
+def browser() -> BrowserBackSimulator:
     return BrowserBackSimulator()
