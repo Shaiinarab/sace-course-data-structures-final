@@ -37,7 +37,7 @@ After working through the project, a student should be able to:
 
 ## Requirements
 
-- Python 3.10 or newer.
+- Python 3.11 or newer.
 - Tkinter for the desktop interface. On Debian/Ubuntu/Mint, install the matching system package if it is missing:
 
       sudo apt install python3-tk
@@ -77,7 +77,7 @@ The parser supports quoted filenames and multi-word page titles. Page URLs are s
     ruff check .
     python -m compileall -q .
 
-The GitHub Actions workflow runs the same checks on Python 3.11 through 3.14.
+The GitHub Actions workflow runs the same checks on Python 3.11 through 3.15.
 
 ## Design notes
 
