@@ -22,3 +22,21 @@ def test_back_empty_or_single(browser: BrowserBackSimulator):
     browser.open("example.com")
     with pytest.raises(EmptyStackError):
         browser.back()
+
+
+def test_back_walks_history_one_page_at_a_time(browser: BrowserBackSimulator):
+    browser.open("https://one.example", "One")
+    browser.open("https://two.example", "Two")
+    browser.open("https://three.example", "Three")
+
+    assert browser.history_depth == 3
+    assert browser.current_page is not None
+    assert browser.current_page.display_name() == "Three"
+    assert browser.back() == "Back to Two"
+    assert browser.back() == "Back to One"
+    assert browser.history_depth == 1
+
+
+def test_open_rejects_empty_url(browser: BrowserBackSimulator):
+    with pytest.raises(ValueError, match="URL"):
+        browser.open("   ")
