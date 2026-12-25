@@ -1,46 +1,78 @@
-from typing import Tuple, List
-from errors import CommandError
+import shlex
+from dataclasses import dataclass
 
 
-def tokenize(line: str) -> List[str]:
-    return [tok.strip() for tok in line.strip().split() if tok.strip()]
+class CommandParseError(ValueError):
+    """Raised when a command line cannot be parsed."""
 
 
-def parse_command(line: str) -> Tuple[str, List[str]]:
-    tokens = tokenize(line)
+@dataclass(frozen=True, slots=True)
+class PrintCommand:
+    filename: str
+    pages: int
+
+
+@dataclass(frozen=True, slots=True)
+class ProcessCommand:
+    pass
+
+
+@dataclass(frozen=True, slots=True)
+class OpenCommand:
+    url: str
+    title: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class BackCommand:
+    pass
+
+
+Command = PrintCommand | ProcessCommand | OpenCommand | BackCommand
+
+
+def parse_command(line: str) -> Command:
+    if not isinstance(line, str):
+        raise CommandParseError("Command must be text.")
+
+    try:
+        tokens = shlex.split(line)
+    except ValueError as exc:
+        raise CommandParseError("Invalid quoting. Wrap values containing spaces in quotes.") from exc
+
     if not tokens:
-        raise CommandError("Empty command.")
+        raise CommandParseError("Empty command.")
 
-    cmd = tokens[0].upper()
-    args = tokens[1:]
+    command, *args = tokens
+    command = command.upper()
 
-    # Supported commands:
-    # PRINT <filename> <pages>
-    # PROCESS
-    # OPEN <url> [title...]
-    # BACK
-    if cmd == "PRINT":
+    if command == "PRINT":
         if len(args) != 2:
-            raise CommandError("Usage: PRINT <filename> <pages>")
-        filename = args[0]
+            raise CommandParseError('Usage: PRINT "filename" <pages>')
+        filename, raw_pages = args
         try:
-            pages = int(args[1])
-        except ValueError:
-            raise CommandError("Pages must be an integer.")
-        return cmd, [filename, pages]
-    elif cmd == "PROCESS":
+            pages = int(raw_pages)
+        except ValueError as exc:
+            raise CommandParseError("Pages must be an integer.") from exc
+        if pages <= 0:
+            raise CommandParseError("Pages must be a positive integer.")
+        return PrintCommand(filename=filename, pages=pages)
+
+    if command == "PROCESS":
         if args:
-            raise CommandError("Usage: PROCESS")
-        return cmd, []
-    elif cmd == "OPEN":
-        if len(args) < 1:
-            raise CommandError("Usage: OPEN <url> [title]")
-        url = args[0]
-        title = " ".join(args[1:]) if len(args) > 1 else None
-        return cmd, [url, title]
-    elif cmd == "BACK":
+            raise CommandParseError("Usage: PROCESS")
+        return ProcessCommand()
+
+    if command == "OPEN":
+        if not args:
+            raise CommandParseError('Usage: OPEN <url> ["title"]')
+        url, *title_parts = args
+        title = " ".join(title_parts) or None
+        return OpenCommand(url=url, title=title)
+
+    if command == "BACK":
         if args:
-            raise CommandError("Usage: BACK")
-        return cmd, []
-    else:
-        raise CommandError(f"Unknown command: {cmd}")
+            raise CommandParseError("Usage: BACK")
+        return BackCommand()
+
+    raise CommandParseError(f"Unknown command: {command}")
