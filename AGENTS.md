@@ -23,7 +23,7 @@ Bilingual Python coursework project with CLI and Tkinter interfaces for queue an
 ## Maintainer notes (2026-12-25)
 
 - Keep the project Python-first. Do not add Go, TypeScript or htmx to this coursework repository; they do not teach the stated queue/stack objectives.
-- Python support starts at 3.10. Use modern annotations, immutable slotted dataclasses for value records, timezone-aware UTC timestamps and explicit return types.
+- Python support starts at 3.11. Use modern annotations, immutable slotted dataclasses for value records, timezone-aware UTC timestamps and explicit return types.
 - Keep command parsing separate from application dispatch. Parsed commands should be typed values, not mixed lists of strings and integers.
 - Preserve FIFO for print jobs and LIFO for browser history. The simulation must not access the filesystem, printer devices or network.
 - Run pytest, Ruff and compileall before proposing a merge.
