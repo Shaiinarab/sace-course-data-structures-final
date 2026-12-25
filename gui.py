@@ -26,10 +26,14 @@ class QueueStackGUI(tk.Tk):
         self.bind("<Control-b>", self._on_back_shortcut)
 
     def _build_ui(self) -> None:
+        style = ttk.Style(self)
+        style.configure("Title.TLabel", font=("TkDefaultFont", 17, "bold"))
+        style.configure("Muted.TLabel", foreground="#666666")
+
         root = ttk.Frame(self, padding=20)
         root.pack(fill=tk.BOTH, expand=True)
         root.columnconfigure(0, weight=1)
-        root.rowconfigure(2, weight=1)
+        root.rowconfigure(3, weight=1)
 
         ttk.Label(root, text="Queue & Stack Lab", style="Title.TLabel").grid(
             row=0, column=0, sticky="w"
@@ -110,10 +114,6 @@ class QueueStackGUI(tk.Tk):
             style="Muted.TLabel",
         ).grid(row=4, column=0, sticky="w", pady=(10, 0))
 
-        style = ttk.Style(self)
-        style.configure("Title.TLabel", font=("TkDefaultFont", 17, "bold"))
-        style.configure("Muted.TLabel", foreground="#666666")
-
     def _log(self, message: str) -> None:
         self.output_text.configure(state=tk.NORMAL)
         self.output_text.insert(tk.END, message + "\n")
@@ -136,6 +136,9 @@ class QueueStackGUI(tk.Tk):
     def handle_print(self) -> None:
         filename = self.filename_entry.get().strip()
         pages_text = self.pages_entry.get().strip()
+        if not pages_text.isdecimal():
+            messagebox.showerror("Invalid print job", "Pages must be a positive whole number.")
+            return
         try:
             pages = int(pages_text)
             message = self.pqm.submit_print(filename, pages)
