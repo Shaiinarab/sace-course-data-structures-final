@@ -40,3 +40,14 @@ def test_pending_count_and_peek(pqm: PrintQueueManager):
 def test_empty_filename_is_rejected(pqm: PrintQueueManager):
     with pytest.raises(ValueError, match="Filename"):
         pqm.submit_print("   ", 1)
+
+
+def test_print_request_rejects_bool_pages_and_naive_time() -> None:
+    from datetime import datetime
+
+    from models import PrintRequest
+
+    with pytest.raises(ValueError, match="positive integer"):
+        PrintRequest(filename="report.pdf", pages=True, submitted_at=datetime.now().astimezone())
+    with pytest.raises(ValueError, match="timezone-aware"):
+        PrintRequest(filename="report.pdf", pages=1, submitted_at=datetime(2025, 1, 1))
