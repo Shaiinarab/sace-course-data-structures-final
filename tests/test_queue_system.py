@@ -1,8 +1,9 @@
-import pytest
 from datetime import datetime, timezone
 
-from queue_system import PrintQueueManager
+import pytest
+
 from errors import EmptyQueueError
+from queue_system import PrintQueueManager
 
 
 def test_submit_and_process(pqm: PrintQueueManager):
