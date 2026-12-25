@@ -1,7 +1,7 @@
 import pytest
 
-from stack_system import BrowserBackSimulator
 from errors import EmptyStackError
+from stack_system import BrowserBackSimulator
 
 
 def test_open_and_back(browser: BrowserBackSimulator):
