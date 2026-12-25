@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -7,7 +7,7 @@ from queue_system import PrintQueueManager
 
 
 def test_submit_and_process(pqm: PrintQueueManager):
-    msg1 = pqm.submit_print("file1.pdf", 4, submitted_at=datetime(2025, 1, 1, tzinfo=timezone.utc))
+    msg1 = pqm.submit_print("file1.pdf", 4, submitted_at=datetime(2025, 1, 1, tzinfo=UTC))
     assert "Added file1.pdf" in msg1
 
     msg2 = pqm.submit_print("file2.pdf", 7)
