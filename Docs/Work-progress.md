@@ -1,46 +1,31 @@
-# Work Progress Report
-## Queue & Stack Simulation Project
+# گزارش پیشرفت — Queue & Stack Lab
 
-### Phase 1 – Concept & Planning
-- Defined project requirements based on Queue and Stack concepts.
-- Decided to simulate two real-world systems:
-  - Printer job queue (FIFO)
-  - Browser back navigation (LIFO)
-- Selected Python with OOP and modular design as the implementation approach.
+**بازبینی:** ۲۰۲۶-۱۲-۲۵
 
-### Phase 2 – Architecture Design
-- Split system into clear modules:
-  - Core data structures (Queue, Stack)
-  - Domain managers (PrintQueueManager, BrowserBackSimulator)
-  - Models (PrintRequest, Page)
-  - Error handling (custom exceptions)
-  - CLI interface
-  - GUI interface
-- Designed centralized command parsing to validate input before execution.
+## دامنه
 
-### Phase 3 – Implementation
-- Implemented queue using `collections.deque` for efficiency.
-- Implemented stack using Python lists.
-- Used immutable dataclasses for predictable and safe data handling.
-- Added domain-specific exceptions for invalid operations.
-- Developed both CLI (`main.py`) and GUI (`gui.py`) interfaces.
+- شبیه‌سازی صف چاپ با رفتار FIFO.
+- شبیه‌سازی تاریخچه مرورگر با رفتار LIFO.
+- رابط خط فرمان و رابط دسکتاپ Tkinter.
+- آزمون واحد برای منطق دامنه و دستورات CLI.
 
-### Phase 4 – Testing
-- Implemented unit tests using pytest.
-- Tested:
-  - FIFO correctness of the print queue
-  - LIFO correctness of browser navigation
-  - Edge cases (empty queue/stack)
-  - Invalid inputs and error handling
-- Ensured tests focus on observable behavior, not internal implementation.
+## تغییرات بازبینی ۲۰۲۶-۱۲-۲۵
 
-### Phase 5 – Documentation & Final Review
-- Wrote analytical report and README documentation.
-- Reviewed code for clarity, naming consistency, and maintainability.
-- Verified GUI usability and error dialogs.
+- مدل‌های داده با dataclass تغییرناپذیر و slots و اعتبارسنجی ورودی.
+- زمان ثبت درخواست‌ها به شکل UTC و timezone-aware.
+- تحلیل دستورها با shlex برای پشتیبانی از نام فایل و عنوان چندکلمه‌ای.
+- تبدیل خروجی parser از فهرست ناهمگون رشته/عدد به union از command objectهای دارای نوع.
+- dispatch در CLI با pattern matching.
+- نمایش وضعیت صف و صفحه جاری در GUI، ثبت رویدادها، scrollbar و میانبرهای صفحه‌کلید.
+- افزودن آزمون‌های parser و CLI و تنظیمات Ruff/pytest.
+- افزودن CI برای Python 3.11 تا 3.14.
 
-### Current Status
-- Core functionality: Complete
-- GUI: Complete
-- Testing: Complete
-- Documentation: Complete
+## وضعیت راستی‌آزمایی
+
+- پیاده‌سازی و مستندات در شاخه بازبینی‌شده به‌روزرسانی شده‌اند.
+- وضعیت نهایی آزمون‌ها و Ruff باید از اجرای GitHub Actions همین شاخه خوانده شود.
+- ظاهر Tkinter در محیط دارای نمایشگر باید جداگانه بررسی شود؛ CI headless این موضوع را اثبات نمی‌کند.
+
+## محدودیت‌های فعلی
+
+هیچ اتصال واقعی به چاپگر یا مرورگر، ذخیره‌سازی دائمی، پیمایش Forward، صف اولویت‌دار یا پردازش هم‌زمان وجود ندارد. این موارد به‌عنوان تمرین‌های توسعه‌ای پیشنهاد می‌شوند و نباید در README به‌عنوان قابلیت موجود معرفی شوند.

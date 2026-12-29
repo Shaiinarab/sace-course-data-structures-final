@@ -1,30 +1,24 @@
-Project: Queue & Stack Simulation (OOP, Modular Design)
+Project: Queue & Stack Simulation (coursework)
 
-This project was developed as a collaborative academic effort. Responsibilities were divided clearly to ensure clean architecture, correctness, and usability.
+The project was developed collaboratively. The role descriptions below summarize the documented contributions; they do not imply employment or institutional endorsement.
 
-1. Shahin Arab – Project Director & Prompt Engineer
-   - Defined the overall project vision and scope.
-   - Designed the system behavior and interaction logic.
-   - Guided architectural decisions and ensured alignment with OOP principles.
-   - Coordinated team workflow and integrated components.
-   - Assisted in documentation structure and analytical reporting.
+1. Shahin Arab — Project coordination and requirements
+   - Defined the project scope and user-facing behavior.
+   - Coordinated the architecture and integration of the modules.
+   - Reviewed the documentation and overall consistency.
 
-2. Sara Nasiri Shoja – Software Structure & Architecture Designer
-   - Designed the modular architecture of the system.
-   - Defined separation of concerns between core containers, managers, CLI, and GUI.
-   - Planned error handling strategy and exception hierarchy.
-   - Ensured extensibility and maintainability of the codebase.
+2. Sara Nasiri Shoja — Software structure and architecture
+   - Designed the separation between data structures, domain managers, CLI and GUI.
+   - Planned the exception hierarchy and extensibility boundaries.
 
-3. Yekta Mehrpour – Core Implementation & Coding
-   - Implemented Queue and Stack data structures.
-   - Developed PrintQueueManager and BrowserBackSimulator logic.
-   - Implemented models using immutable dataclasses.
-   - Wrote unit tests for queue and stack systems using pytest.
+3. Yekta Mehrpour — Core implementation and testing
+   - Implemented the queue and stack behavior.
+   - Developed the print and browser-history managers.
+   - Contributed immutable data models and unit tests.
 
-4. Fatemeh Kouhi – UI Development & Testing
-   - Designed and implemented the Tkinter-based graphical user interface.
-   - Integrated GUI with backend systems.
-   - Tested application behavior across normal and edge cases.
-   - Verified user-facing messages and error dialogs.
+4. Fatemeh Kouhi — GUI implementation and testing
+   - Implemented the Tkinter desktop interface.
+   - Connected the interface to the domain managers.
+   - Reviewed user-facing messages and error dialogs.
 
-All team members collaborated on reviewing logic, testing edge cases, and refining the final submission.
+All contributors participated in reviewing behavior and edge cases. The report describes the submitted coursework artifact, not a production printer or browser system.

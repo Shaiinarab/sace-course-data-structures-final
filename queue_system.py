@@ -1,9 +1,9 @@
 from collections import deque
-from typing import Optional, List
 from datetime import datetime
 
-from models import PrintRequest
 from errors import EmptyQueueError
+from models import PrintRequest
+from utils.time import now_utc
 
 
 class Queue:
@@ -20,13 +20,13 @@ class Queue:
             raise EmptyQueueError("Print queue is empty.")
         return self._items.popleft()
 
-    def peek(self) -> Optional[PrintRequest]:
+    def peek(self) -> PrintRequest | None:
         return self._items[0] if self._items else None
 
     def __len__(self) -> int:
         return len(self._items)
 
-    def to_list(self) -> List[PrintRequest]:
+    def to_list(self) -> list[PrintRequest]:
         return list(self._items)
 
 
@@ -36,11 +36,21 @@ class PrintQueueManager:
     def __init__(self) -> None:
         self.queue = Queue()
 
-    def submit_print(self, filename: str, pages: int, submitted_at: Optional[datetime] = None) -> str:
-        submitted_at = submitted_at or datetime.now()
-        req = PrintRequest(filename=filename, pages=pages, submitted_at=submitted_at)
-        self.queue.enqueue(req)
-        return f"Added {filename} to print queue"
+    @property
+    def pending_count(self) -> int:
+        return len(self.queue)
+
+    def submit_print(self, filename: str, pages: int, submitted_at: datetime | None = None) -> str:
+        if not isinstance(filename, str) or not filename.strip():
+            raise ValueError("Filename must not be empty.")
+
+        request = PrintRequest(
+            filename=filename.strip(),
+            pages=pages,
+            submitted_at=submitted_at or now_utc(),
+        )
+        self.queue.enqueue(request)
+        return f"Added {request.filename} to print queue"
 
     def process_next(self) -> str:
         request = self.queue.dequeue()

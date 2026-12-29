@@ -1,153 +1,134 @@
+# Queue & Stack Lab
 
-# Queue & Stack Simulation
+A bilingual Python teaching project that demonstrates two core data structures through small, observable simulations:
 
-## English Version
+- **Queue (FIFO):** print jobs are processed in the order they arrive.
+- **Stack (LIFO):** browser history moves back to the most recently opened page.
 
-### Overview
-This project is a modular Python application designed to demonstrate the practical use of **Queue (FIFO)** and **Stack (LIFO)** data structures through real-world simulations.  
-It is implemented using Object-Oriented Programming (OOP) principles and includes both **Command-Line Interface (CLI)** and **Graphical User Interface (GUI)**.
+The application has a command-line interface and a Tkinter desktop interface. It does not print real files or make network requests.
 
-The goal of the project is to clearly show how abstract data structures can be applied to real scenarios such as printer job management and browser navigation.
+## Learning outcomes
 
----
+After working through the project, a student should be able to:
 
-### Simulated Systems
+1. Explain FIFO and LIFO invariants and identify appropriate real-world use cases.
+2. Implement queue operations with collections.deque and stack operations with a Python list.
+3. Distinguish data structures from domain services and user interfaces.
+4. Validate input, model expected failures with domain exceptions and preserve state after invalid operations.
+5. Write tests for normal behavior, boundary conditions and command parsing.
+6. Explain time complexity and the limits of a simulation.
 
-#### 1. Print Queue Manager (Queue – FIFO)
-- Submits print jobs with filename and page count
-- Processes jobs in the order they were received
-- Handles empty queue conditions with custom exceptions
+## Project structure
 
-#### 2. Browser Back Simulator (Stack – LIFO)
-- Opens web pages with optional titles
-- Navigates backward through browsing history
-- Prevents invalid back operations when no previous page exists
+    .
+    ├── main.py                 CLI entry point
+    ├── gui.py                  Tkinter desktop interface
+    ├── queue_system.py         FIFO queue and print-job manager
+    ├── stack_system.py         LIFO stack and browser-history manager
+    ├── models.py               Immutable domain records
+    ├── errors.py               Domain exceptions
+    ├── utils/
+    │   ├── parsing.py          Typed command parser with quoted arguments
+    │   └── time.py             UTC timestamp helpers
+    ├── tests/                  Unit and CLI tests
+    ├── Docs/                   English and Persian reports
+    ├── pyproject.toml          Pytest and Ruff configuration
+    └── requirements-dev.txt    Pinned development tools
 
----
+## Requirements
 
-### Project Structure
+- Python 3.11 or newer.
+- Tkinter for the desktop interface. On Debian/Ubuntu/Mint, install the matching system package if it is missing:
 
-```
+      sudo apt install python3-tk
 
-.
-├── main.py                # CLI entry point
-├── gui.py                 # Tkinter GUI
-├── queue_system.py        # Queue and print manager logic
-├── stack_system.py        # Stack and browser logic
-├── models.py              # Immutable data models
-├── errors.py              # Custom exceptions
-├── utils/
-│   ├── parsing.py         # Command parsing and validation
-│   └── time.py            # Time utilities
-├── tests/
-│   ├── conftest.py
-│   ├── test_queue_system.py
-│   └── test_stack_system.py
+## Setup
 
-````
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r requirements-dev.txt
 
----
+On Windows PowerShell, activate the environment with:
 
-### Design Principles
-- Separation of concerns
-- Single responsibility per module
-- Explicit and domain-specific error handling
-- Immutable data models using dataclasses
-- Testable and extensible architecture
+    .venv\Scripts\Activate.ps1
 
----
+## Run
 
-### How to Run
+Command-line interface:
 
-#### Command-Line Interface
-```bash
-python main.py
-````
+    python main.py
 
-#### Graphical User Interface
+Desktop interface:
 
-```bash
-python gui.py
-```
+    python gui.py
 
----
+Example commands:
 
-### Technologies Used
+    PRINT "final project.pdf" 5
+    PROCESS
+    OPEN https://example.com "Course notes"
+    BACK
 
-* Python 3
-* Object-Oriented Programming (OOP)
-* Tkinter
-* Pytest
-* Dataclasses
-* collections.deque
+The parser supports quoted filenames and multi-word page titles. Page URLs are stored as text; the simulation does not fetch them.
 
----
+## Verify
 
-## نسخه فارسی
+    pytest
+    ruff check .
+    python -m compileall -q .
 
-### معرفی پروژه
+The GitHub Actions workflow runs the same checks on Python 3.11 through 3.15.
 
-این پروژه یک برنامه پایتونی ماژولار است که برای نمایش کاربرد عملی **ساختمان داده‌های صف (Queue)** و **پشته (Stack)** طراحی شده است.
-پیاده‌سازی پروژه بر اساس اصول **برنامه‌نویسی شی‌گرا (OOP)** انجام شده و شامل دو رابط **خط فرمان (CLI)** و **رابط گرافیکی (GUI)** می‌باشد.
+## Design notes
 
-هدف پروژه نشان دادن نحوه استفاده از مفاهیم انتزاعی ساختمان داده‌ها در مسائل واقعی مانند مدیریت صف چاپ و دکمه بازگشت مرورگر است.
+- Queue insertion and removal use deque append/popleft. Both are O(1).
+- Stack insertion and removal use list append/pop. These operations are amortized O(1).
+- Queue and stack snapshots are O(n), because they copy all stored items.
+- Print timestamps are timezone-aware UTC values.
+- Domain models reject empty names, non-positive page counts and naive timestamps.
+- The parser converts text into typed command objects before the application dispatches behavior.
+- The GUI reads state from the domain managers; it does not duplicate queue or history logic.
 
----
+## Scope and limitations
 
-### سیستم‌های شبیه‌سازی‌شده
+This is an educational simulation, not a print spooler or a web browser. It has no persistence, real printer integration, URL fetching, forward navigation, multi-user access or background job processing. Those are possible extensions, not implemented features.
 
-#### ۱. مدیریت صف چاپ (Queue – FIFO)
+## فارسی
 
-* ثبت فایل‌های چاپی با نام و تعداد صفحات
-* پردازش درخواست‌ها به ترتیب ورود
-* مدیریت حالت صف خالی با خطاهای اختصاصی
+### معرفی
 
-#### ۲. شبیه‌ساز دکمه Back مرورگر (Stack – LIFO)
+این پروژه یک آزمایشگاه کوچک پایتونی برای مشاهده دو ساختمان داده پایه است:
 
-* باز کردن صفحات با عنوان اختیاری
-* بازگشت به صفحات قبلی به ترتیب صحیح
-* جلوگیری از بازگشت غیرمجاز در صورت نبود صفحه قبلی
+- **صف (FIFO):** درخواست‌های چاپ به ترتیب ورود پردازش می‌شوند.
+- **پشته (LIFO):** بازگشت مرورگر به آخرین صفحه بازشده برمی‌گردد.
 
----
+برنامه دو رابط خط فرمان و گرافیکی دارد. هیچ فایل واقعی چاپ نمی‌شود و هیچ درخواست شبکه‌ای ارسال نمی‌شود.
 
-### اصول طراحی
+### اهداف یادگیری
 
-* تفکیک مسئولیت‌ها
-* ماژول‌های کوچک و قابل نگهداری
-* مدیریت شفاف خطاها
-* استفاده از مدل‌های داده‌ای غیرقابل تغییر
-* قابلیت تست و توسعه‌پذیری بالا
+- درک ناوردایی‌های FIFO و LIFO و انتخاب ساختار مناسب برای هر مسئله.
+- پیاده‌سازی صف با collections.deque و پشته با list.
+- جداسازی ساختمان داده، منطق دامنه و رابط کاربری.
+- اعتبارسنجی ورودی و مدیریت خطاهای قابل انتظار.
+- نوشتن آزمون برای رفتار عادی، ورودی نامعتبر و حالت‌های مرزی.
+- توضیح پیچیدگی زمانی و محدودیت‌های شبیه‌سازی.
 
----
+### اجرا
 
-### نحوه اجرا
+پیش‌نیاز: Python 3.10 یا جدیدتر. برای رابط گرافیکی، Tkinter نیز باید نصب باشد.
 
-#### حالت خط فرمان
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r requirements-dev.txt
+    python main.py
 
-```bash
-python main.py
-```
+برای رابط گرافیکی:
 
-#### رابط گرافیکی
+    python gui.py
 
-```bash
-python gui.py
-```
+برای اجرای آزمون و بررسی کیفیت:
 
----
+    pytest
+    ruff check .
 
-### فناوری‌های استفاده‌شده
-
-* Python
-* برنامه‌نویسی شی‌گرا
-* Tkinter
-* Pytest
-* Dataclasses
-
----
-
-### Academic Note
-
-This project was developed as a **final term project for the Data Structures course**.
-
-این پروژه به‌عنوان **پروژه پایان‌ترم درس ساختمان داده** تهیه و پیاده‌سازی شده است.
+این پروژه صرفاً شبیه‌ساز آموزشی است؛ به چاپگر یا مرورگر واقعی متصل نمی‌شود.
